@@ -25,9 +25,12 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
-      # Create an empty .env for the wrapper; .env is local-only and not committed.
+      # Restore .env from repository secret when available
       - name: Prepare environment
-        run: touch .env
+        env:
+          ENV: ${{ secrets.ENV }}
+        run: |
+          printf '%s\n' "$ENV" > .env
 
       # Run the project test suite through the env-aware wrapper.
       - name: Run tests

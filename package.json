@@ -6,7 +6,7 @@
     "bun": "bun ./src/main.js bun",
     "bun:test": "bun ./src/main.js bun test",
     "gh": "bun ./src/main.js gh",
-    "gh:secret:set": "bun ./src/main.js gh secret set -f ./.env",
+    "gh:secret:set": "bun ./src/main.js gh secret set ENV < ./.env",
     "git": "bun ./src/main.js git",
     "opencode": "bun ./src/main.js bun x --trust @opencode/cli",
     "opencode:mcp:figma": "bun ./src/main.js bun x --trust @opencode/cli mcp auth figma",

@@ -53,7 +53,7 @@ Create a local `.env` file with the required keys. It is the single source of tr
 | `bun run bun -- <args>` | Run Bun commands through the env-aware wrapper |
 | `bun run bun:test` | Run tests through the env-aware wrapper |
 | `bun run gh -- <args>` | Run GitHub CLI commands through the env-aware wrapper |
-| `bun run gh:secret:set` | Set GitHub repository secrets from `.env` |
+| `bun run gh:secret:set` | Upload `.env` to GitHub repository secret `ENV` |
 | `bun run git -- <args>` | Run Git commands through the env-aware wrapper |
 | `bun run opencode` | Launch OpenCode through the env-aware wrapper |
 | `bun run opencode:mcp:figma` | Authenticate the Figma MCP server with OpenCode |

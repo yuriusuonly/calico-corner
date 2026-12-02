@@ -7,7 +7,7 @@ Compact, repo-specific guidance for working in Calico Corner.
 - `bun run bun -- <args>` - Run Bun commands through `src/main.js` (env-aware wrapper).
 - `bun run bun:test` - Run tests through the wrapper (`bunfig.toml`: `test/root = "./test"`, ignores `**/*.spec.js`).
 - `bun run gh -- <args>` - Run GitHub CLI through the wrapper.
-- `bun run gh:secret:set` - Push secrets from `.env` to GitHub repository secrets (`gh secret set -f ./.env`).
+- `bun run gh:secret:set` - Upload `.env` to GitHub repository secret `ENV` through the wrapper.
 - `bun run git -- <args>` - Run Git through the wrapper.
 - `bun run opencode` - Launch OpenCode through the wrapper so `.env` is loaded.
 - `bun run opencode:mcp:figma` - Authenticate Figma MCP via OpenCode OAuth flow.
@@ -23,7 +23,7 @@ Compact, repo-specific guidance for working in Calico Corner.
 ## Testing
 
 - `test/main.test.js` verifies wrapper behavior (arg forwarding, script passthrough, exit code propagation) without depending on repository `.env` secret values.
-- CI creates an empty `.env` before running `bun run bun:test`; the wrapper also tolerates a missing `.env`.
+- CI restores `.env` from the `ENV` repository secret before running `bun run bun:test`; the wrapper also tolerates a missing `.env`.
 
 ## OpenCode / MCP
 
