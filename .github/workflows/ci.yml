@@ -1,0 +1,34 @@
+# Continuous integration workflow for Calico Corner.
+name: CI
+
+# Run CI on push targeting main.
+on:
+  push:
+    branches:
+      - main
+
+# Limit default token permissions.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Run tests on the latest supported Ubuntu runner.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out repository code.
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Install Bun for running scripts.
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      # Create an empty .env for the wrapper; .env is local-only and not committed.
+      - name: Prepare environment
+        run: touch .env
+
+      # Run the project test suite through the env-aware wrapper.
+      - name: Run tests
+        run: bun run bun:test
