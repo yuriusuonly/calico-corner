@@ -1,0 +1,159 @@
+{
+  "skills": {
+    "create-github-action-workflow-specification": {
+      "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+      "computedHash": "df127912e6985e328bb396bba8fa6944e0770ab8e644e9d4b5b24fe30a093dbf",
+      "skillPath": "skills/create-github-action-workflow-specification/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "figma-3d-transforms": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "11cb11b510ab3ca3ad7ced526259dde90431f4db75e3df4c4a31d306fdf7458b",
+      "skillPath": "skills/figma-3d-transforms/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-code-connect": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "b84279a67e557621ce0f93f9b7cff49c3425e12b0f2a3e01c994477dc59cdbcd",
+      "skillPath": "skills/figma-code-connect/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-code-workflows": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "d9ab644d397ad43ff7ce410f847ed861ac01fbf27bd1998019933b7c055bbfd9",
+      "skillPath": "skills/figma-code-workflows/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-create-new-file": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "2d6baaccf04378c0f071d6d665a0f365b01e65f35f87e2afb2a3f1da24cff583",
+      "skillPath": "skills/figma-create-new-file/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-design-to-code": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "9fea928601b8564e1dfa19bed176cd0e0073f8d3c7793c90e8bbff265ec3d7d2",
+      "skillPath": "skills/figma-design-to-code/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-generate-design": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "29cb6da82ac461925387059c4b1b8442dff4dee9e554821d9f549b4c7f085fe1",
+      "skillPath": "skills/figma-generate-design/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-generate-diagram": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "e6f4233cef878a23f5e27d9e0fcc22055cfaca74b81bc390e3885e772c836ae2",
+      "skillPath": "skills/figma-generate-diagram/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-generate-library": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "8e88b74fc0381555c5fd4c159ba9ba78d704fd6a2fb8f57092aca29a3c3c1158",
+      "skillPath": "skills/figma-generate-library/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-generative-plugins": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "d3ceee7b03b3f2c5f412126b03d06c5e8d2ee33b2e354b5b4d0c95e198d93400",
+      "skillPath": "skills/figma-generative-plugins/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-implement-motion": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "01ca2ef539263468e46a35a15a7f79ddc8585805526a07bd30570662731696bb",
+      "skillPath": "skills/figma-implement-motion/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-shaders": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "a833eda743caeb59959410664d81cf573f84cce0abbfff98a7b9d730941562bd",
+      "skillPath": "skills/figma-shaders/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-spec": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "d4332680af1be649bc20d3e3d4932605d0097649dfcc3d87d298f2f11b0628b6",
+      "skillPath": "skills/figma-spec/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-swiftui": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "5afae2f59f6c813cbf24585c4c9206d4bf2b892fa4f16f47107ff2b928e3646a",
+      "skillPath": "skills/figma-swiftui/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-use": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "61a85926afdbe8f865f031b53cf40502f2a46e9823b5dcc97c99572ec26ea7a6",
+      "skillPath": "skills/figma-use/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-use-figjam": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "0737b399783c56e8564023e0b6b17d09dd0dcfa6c0326e472a4c3fa81f8d6af1",
+      "skillPath": "skills/figma-use-figjam/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-use-motion": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "9bd202ff87b5b82aa1811ded8066cb1d9a5f21395c8217d71df3e39be509f180",
+      "skillPath": "skills/figma-use-motion/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-use-slides": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "63397df389c08baf4ca6d5b299515a3251308ed260b70713f797407b6439bb5a",
+      "skillPath": "skills/figma-use-slides/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "figma-weave-workflows": {
+      "commit": "b87e166152958ad0cac17c709db63c7cf0e40e56",
+      "computedHash": "7b5c3a61c356a6ee04186c9fa32419136ce740ec4d0d8dc5f4ae769a775a524c",
+      "skillPath": "skills/figma-weave-workflows/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    },
+    "github-actions-efficiency": {
+      "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+      "computedHash": "1e29703ead16150c7a746ba4eaba1680239636f3da1a616adf4a58b06943c874",
+      "skillPath": "skills/github-actions-efficiency/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "github-actions-hardening": {
+      "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+      "computedHash": "ce7df8e90622480a41ffae4a81c78dbf4de3a6965cc21a91693efdf15fb3284c",
+      "skillPath": "skills/github-actions-hardening/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "github-actions-runtime-upgrade-conventions": {
+      "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+      "computedHash": "e8ddc49f3c7ce94c02e1e994866c09c7b3806817f4cf453523e4527725ea63dc",
+      "skillPath": "skills/github-actions-runtime-upgrade-conventions/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
