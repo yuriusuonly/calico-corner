@@ -9,6 +9,7 @@ Compact, repo-specific guidance for working in Calico Corner.
 - `bun run bun:test` - Run Bun unit tests through the wrapper (`bunfig.toml`: root `test/`, ignores `**/*.spec.*`).
 - `bun run playwright:test` - Run Playwright E2E tests (`test/app/*.spec.ts`, HTTPS via `URL_PORT_PROXY`).
 - `bun run playwright:install:chromium` - Install Chromium for Playwright (with system deps).
+- `bun run playwright:show-report` - Open the Playwright HTML report from `.playwright/reports`.
 - `bun run playwright -- <args>` - Run Playwright CLI through the wrapper.
 - `bun run typescript` - Type-check with `tsc` from `node_modules` using `tsconfig.json`.
 - `bun run gh -- <args>` / `bun run git -- <args>` - Run GitHub CLI / Git through the wrapper.

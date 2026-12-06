@@ -67,6 +67,7 @@ Create a local `.env` file with the required keys. It is the single source of tr
 | `bun run bun:test` | Run Bun unit tests through the env-aware wrapper |
 | `bun run playwright:test` | Run Playwright E2E tests (HTTPS via `URL_PORT_PROXY`) |
 | `bun run playwright:install:chromium` | Install Chromium for Playwright (with system deps) |
+| `bun run playwright:show-report` | Open the Playwright HTML report from `.playwright/reports` |
 | `bun run playwright -- <args>` | Run Playwright CLI through the wrapper |
 | `bun run typescript` | Type-check with `tsc` using the project `tsconfig.json` |
 | `bun run gh -- <args>` | Run GitHub CLI commands through the env-aware wrapper |
@@ -143,27 +144,38 @@ flowchart LR
 
 Track planned work from design through implementation and operations.
 
-
 - [x] Design prototype
-  - Branding foundation
-    - Color scheme
-    - Typography
-    - Responsive layout
+  - [x] Branding foundation
+    - [x] Color scheme
+    - [x] Typography
+    - [x] Responsive layout
 - [ ] Code implementation
-  - Platform support
-    - Web
-    - Android
-    - iOS
-  - Environments
-    - Development: local-only environment
-    - Production: final build ready for distribution
-    - Environment-based implementation swap (`__DEV__` in screens)
+  - [ ] Platform support
+    - [x] Web
+    - [ ] Android
+    - [ ] iOS
+  - [ ] App screens
+    - [x] Home
+    - [x] Not found
+    - [ ] Menu
+    - [ ] Sign in / Sign up
+  - [ ] Environments
+    - [x] Development: local-only environment
+    - [ ] Production: final build ready for distribution
 - [ ] Automation & maintenance
-  - DevOps
-    - CI tests
-    - Production deployment
-    - Analytics monitoring
-    - Data backup & restore
+  - [x] AI integration
+    - [x] MCP Server
+    - [x] Skills
+    - [x] Agents
+  - [ ] DevOps
+    - [x] CI tests
+    - [ ] Production deployment
+    - [ ] Analytics monitoring
+    - [ ] Data backup & restore
+  - [ ] Quality
+    - [x] E2E smoke tests (Playwright)
+    - [ ] Accessibility checks
+    - [ ] Performance checks
 
 ## Documentations
 
