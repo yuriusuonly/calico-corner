@@ -1,8 +1,25 @@
 # Dependency directories.
-node_modules/
+/node_modules/
 
 # Local environment files and secrets; never commit.
-.env*
+/.env*
 
 # Runtime and tool logs.
 *.log
+
+# Expo build and cache artifacts.
+.expo/
+/dist/
+/build/
+/web-build/
+expo-env.d.ts
+
+# Native signing credentials; never commit.
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Playwright artifacts
+.playwright/

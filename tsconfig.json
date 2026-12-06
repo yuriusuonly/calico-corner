@@ -1,0 +1,14 @@
+{
+  // Extend Expo's TypeScript defaults for React Native and web.
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    // Bun types for wrapper/Bun unit tests (e.g. src/main.ts, test/main.test.ts).
+    "types": ["bun"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true
+  },
+  // Type-check app, wrapper, tests, and generated Expo types.
+  "include": ["src", "test", "app.config.ts", "assets.d.ts", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}

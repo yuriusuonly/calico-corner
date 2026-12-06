@@ -1,6 +1,6 @@
 # Contributing
 
-These are the rules and conventions for Calico Corner repository. Keep changes focused, stay consistent with the Figma design system, and run `bun run bun:test` before opening a pull request. The conventions below keep the history readable and the project easy to maintain.
+These are the rules and conventions for Calico Corner repository. Keep changes focused, stay consistent with the Figma design system, and run `bun run typescript` and `bun run bun:test` before opening a pull request (also `bun run playwright:test` for UI/E2E changes). The conventions below keep the history readable and the project easy to maintain.
 
 ## Commits
 

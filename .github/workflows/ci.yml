@@ -25,6 +25,10 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
+      # Install dependencies from the lockfile.
+      - name: Install dependencies
+        run: bun run bun:install
+
       # Restore .env from repository secret when available
       - name: Prepare environment
         env:
@@ -32,6 +36,32 @@ jobs:
         run: |
           printf '%s\n' "$ENV" > .env
 
+      # Type-check the TypeScript sources before running tests.
+      - name: Type check
+        run: bun run typescript
+
       # Run the project test suite through the env-aware wrapper.
       - name: Run tests
         run: bun run bun:test
+
+      # Install Playwright browser for E2E tests.
+      - name: Install Playwright browser
+        run: bun run playwright:install:chromium
+
+      # Start the Expo web dev server for E2E tests.
+      - name: Start Expo web server
+        run: nohup bun run expo:start -- --web > /tmp/expo-web.log 2>&1 &
+
+      # Start the HTTPS proxy for E2E tests.
+      - name: Start HTTPS proxy
+        run: nohup bun run local-ssl-proxy > /tmp/local-ssl-proxy.log 2>&1 &
+
+      # Wait for the local servers to be ready.
+      - name: Wait for servers
+        run: |
+          until curl -sf http://localhost:8080 > /dev/null; do sleep 2; done
+          until curl -skf https://localhost:8443 > /dev/null; do sleep 2; done
+
+      # Run E2E tests through the env-aware wrapper.
+      - name: Run E2E tests
+        run: bun run playwright:test

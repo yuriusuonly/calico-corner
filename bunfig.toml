@@ -1,5 +1,5 @@
 # Bun configuration for Calico Corner.
-# Environment loading is handled by src/main.js so .env remains the single source of truth.
+# Environment loading is handled by src/main.ts so .env remains the single source of truth.
 [env]
 file = false
 
@@ -10,5 +10,5 @@ root = "./test"
 
 # Ignore spec-style files when running Bun tests.
 pathIgnorePatterns = [
-  "**/*.spec.js"
+  "**/*.spec.*"
 ]
