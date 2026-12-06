@@ -15,7 +15,7 @@ export default defineConfig({
   outputDir: "./.playwright/results",
   fullyParallel: true,
   retries: 0,
-  reporter: [["list"], ["html", { open: "never", outputFolder: "./.playwright/report" }]],
+  reporter: [["list"], ["html", { open: "never", outputFolder: "./.playwright/reports" }]],
   use: {
     baseURL,
     ignoreHTTPSErrors: true,
@@ -23,17 +23,15 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `bun run ./src/main.ts ./node_modules/.bin/expo start --web --port ${port}`,
+      command: `bun run expo start`,
       url: `http://localhost:${port}`,
-      reuseExistingServer: true,
-      timeout: 600_000,
+      reuseExistingServer: true
     },
     {
       command: "bun run local-ssl-proxy",
       url: baseURL,
       reuseExistingServer: true,
-      ignoreHTTPSErrors: true,
-      timeout: 600_000,
+      ignoreHTTPSErrors: true
     },
   ],
 });

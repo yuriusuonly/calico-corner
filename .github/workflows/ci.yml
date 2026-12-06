@@ -48,20 +48,6 @@ jobs:
       - name: Install Playwright browser
         run: bun run playwright:install:chromium
 
-      # Start the Expo web dev server for E2E tests.
-      - name: Start Expo web server
-        run: nohup bun run expo:start -- --web > /tmp/expo-web.log 2>&1 &
-
-      # Start the HTTPS proxy for E2E tests.
-      - name: Start HTTPS proxy
-        run: nohup bun run local-ssl-proxy > /tmp/local-ssl-proxy.log 2>&1 &
-
-      # Wait for the local servers to be ready.
-      - name: Wait for servers
-        run: |
-          until curl -sf http://localhost:8080 > /dev/null; do sleep 2; done
-          until curl -skf https://localhost:8443 > /dev/null; do sleep 2; done
-
       # Run E2E tests through the env-aware wrapper.
       - name: Run E2E tests
         run: bun run playwright:test
