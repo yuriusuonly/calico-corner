@@ -3,10 +3,10 @@
  * Runs against the Expo web app through the local HTTPS proxy.
  */
 
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 
-const port = process.env.URL_PORT ?? "8080";
-const portProxy = process.env.URL_PORT_PROXY ?? "8443";
+const port = process.env.URL_PORT!;
+const portProxy = process.env.URL_PORT_PROXY!;
 const baseURL = `https://localhost:${portProxy}`;
 
 export default defineConfig({
@@ -21,17 +21,25 @@ export default defineConfig({
     ignoreHTTPSErrors: true,
     trace: "on-first-retry",
   },
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+      },
+    },
+  ],
   webServer: [
     {
-      command: `bun run expo start`,
+      command: "bun run expo:start",
       url: `http://localhost:${port}`,
-      reuseExistingServer: true
+      reuseExistingServer: true,
     },
     {
       command: "bun run local-ssl-proxy",
       url: baseURL,
       reuseExistingServer: true,
-      ignoreHTTPSErrors: true
+      ignoreHTTPSErrors: true,
     },
   ],
 });
