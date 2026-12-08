@@ -7,7 +7,7 @@ import { Link } from "expo-router";
 import Title from "expo-router/head";
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import LogoGray from "../../svg/calico-corner_logo_1024x1024-gray.svg";
+import LogoGray from "../../svg/calico-corner_logo_gray_1024x1024.svg";
 
 /**
  * Render the 404 view.

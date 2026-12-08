@@ -9,15 +9,15 @@ import {
   Outfit_700Bold,
   useFonts,
 } from "@expo-google-fonts/outfit";
-import { Stack } from "expo-router";
+import { Slot } from "expo-router";
 import Title from "expo-router/head";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 /**
- * Render the root navigation stack once the Outfit family is loaded.
+ * Render the root layout once the Outfit family is loaded.
  *
- * @returns The app's root Stack navigator.
+ * @returns The app's root layout.
  */
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -35,7 +35,7 @@ export default function RootLayout() {
       <Title>
         <title>{process.env.EXPO_PUBLIC_NAME}</title>
       </Title>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Slot />
     </SafeAreaProvider>
   );
 }
