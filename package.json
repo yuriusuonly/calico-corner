@@ -9,7 +9,7 @@
     "eas": "bun run ./src/main.ts bun x eas-cli",
     "eas:build:local:android:development": "EAS_LOCAL_BUILD_WORKINGDIR='./build/android' bun run ./src/main.ts bun x eas-cli build --local --platform android --profile development",
     "eas:build:local:android:production": "EAS_LOCAL_BUILD_WORKINGDIR='./build/android' bun run ./src/main.ts bun x eas-cli build --local --platform android --profile production",
-    "eas:deploy:web:production": "bun run ./src/main.ts bun x eas-cli deploy --prod --export-dir ./build/web",
+    "eas:deploy:web:production": "bun run ./src/main.ts bun x eas-cli deploy --prod --export-dir ./build/web --non-interactive",
     "expo": "bun run ./src/main.ts bun x expo",
     "expo:export:web": "bun run ./src/main.ts bun x expo export --platform web --output-dir ./build/web",
     "expo:install": "bun run ./src/main.ts bun x expo install",
@@ -36,7 +36,6 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/bun": "^1.4.5",
-    "local-ssl-proxy": "^2.0.5",
     "react-native-svg-transformer": "^1.5.3",
     "typescript": "^7.0.2"
   },

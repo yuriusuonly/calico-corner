@@ -50,6 +50,7 @@ Bun is the package manager (`bun.lock`); there is no npm or yarn setup.
 ## Before committing
 
 - Always run `bun run typescript` and `bun run bun:test`, and verify they pass.
+- Update documentation (`README.md`, `AGENTS.md`, `DESIGN.md`, `CONTRIBUTING.md`) when code/config changes make them stale.
 - Review the staged diff (`git diff --cached`) before committing.
 
 ## Conventions
