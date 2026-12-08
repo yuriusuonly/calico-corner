@@ -17,6 +17,8 @@
     "expo:start": "bun run ./src/main.ts bun x expo start",
     "gh": "bun run ./src/main.ts gh",
     "gh:secret:set": "bun run ./src/main.ts gh secret set ENV < ./.env",
+    "gh:workflow:disable:ci": "bun run ./src/main.ts gh workflow disable ci.yml",
+    "gh:workflow:enable:ci": "bun run ./src/main.ts gh workflow enable ci.yml",
     "gh:workflow:run:ci": "bun run ./src/main.ts gh workflow run ci.yml",
     "git": "bun run ./src/main.ts git",
     "local-ssl-proxy": "bun run ./src/main.ts bun x local-ssl-proxy",
