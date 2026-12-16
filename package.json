@@ -1,17 +1,25 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
-    "postinstall": "sed -i 's|require(\"@shopify/theme-check-common\")|require(\"@shopify/theme-check-common/dist/index.js\")|' node_modules/@shopify/theme-check-docs-updater/dist/utils.js 2>/dev/null || true",
-    "bun": "bun ./src/main.js bun",
-    "bun:install": "bun ./src/main.js bun install --frozen-lockfile",
-    "opencode": "bun ./src/main.js bun x --trust @opencode/cli",
-    "opencode:mcp:shopify": "bun ./src/main.js bun x @shopify/dev-mcp",
-    "local-ssl-proxy": "bun ./src/main.js bun x local-ssl-proxy",
-    "git": "bun ./src/main.js git",
-    "gh": "bun ./src/main.js gh",
-    "gh:auth": "bun ./src/main.js bash -c 't=\"$GITHUB_TOKEN\"; unset GITHUB_TOKEN GH_TOKEN; printf %s \"$t\" | gh auth login --with-token --hostname github.com && gh auth setup-git'"
+    "gh": "node ./src/main.js gh",
+    "gh:secret:set": "node ./src/main.js gh secret set ENV < .env",
+    "gh:workflow:run:ci": "node ./src/main.js gh workflow run ci.yml",
+    "git": "node ./src/main.js git",
+    "git:push": "node ./src/main.js git push origin HEAD",
+    "npm:install": "node ./src/main.js npm ci",
+    "opencode": "node ./src/main.js npx -y @opencode/cli",
+    "opencode:mcp:playwright": "node ./src/main.js npx -y @playwright/mcp",
+    "opencode:mcp:shopify": "node ./src/main.js npx -y @shopify/dev-mcp",
+    "playwright": "node ./src/main.js npx -y playwright",
+    "playwright:install": "node ./src/main.js npx -y playwright install --with-deps chromium",
+    "playwright:show-report": "node ./src/main.js npx -y playwright show-report ./playwright/report",
+    "playwright:test": "node ./src/main.js npx -y playwright test",
+    "shopify": "node ./src/main.js npx -y @shopify/cli",
+    "shopify:auth": "node ./src/main.js npx -y @shopify/cli auth login --alias default"
   },
   "devDependencies": {
-    "@shopify/dev-mcp": "^1.19.7"
+    "@playwright/test": "^1.66.0",
+    "imapflow": "^2.15.0"
   }
 }

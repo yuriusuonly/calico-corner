@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      - name: Restore .env from secrets
+        run: printf '%s' "${{ secrets.ENV }}" > .env
+
+      - name: Install Node dependencies
+        run: npm run node:install
+
+      - name: Install Playwright dependencies
+        run: npm run playwright:install
+
+      - name: Run Playwright tests
+        run: npm run playwright:test

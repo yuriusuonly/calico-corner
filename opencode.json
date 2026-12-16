@@ -12,7 +12,11 @@
       },
       "shopify": {
         "type": "local",
-        "command": ["bun", "run", "opencode:mcp:shopify"]
+        "command": ["npm", "run", "--silent", "opencode:mcp:shopify"]
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npm", "run", "--silent", "opencode:mcp:playwright"]
       }
     }
   }

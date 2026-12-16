@@ -1,4 +1,4 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 import { parseArgs, parseEnv } from 'node:util';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -31,7 +31,22 @@ const env = {
   ...process.env,
 };
 
-const result = spawnSync(command, commandArgs, {
+// Conditionally inject Shopify theme flags from env (keeps scripts free of env definitions).
+const isShopifyThemeDev =
+  (command.endsWith("shopify") || commandArgs.includes("@shopify/cli")) &&
+  commandArgs.some((arg, i) => arg === "theme" && commandArgs[i + 1] === "dev");
+
+const extraArgs = [];
+if (isShopifyThemeDev) {
+  const hasFlag = (flag) =>
+    commandArgs.some((arg) => arg === flag || arg.startsWith(`${flag}=`));
+  if (env.SHOPIFY_STORE_DOMAIN && !hasFlag("--store"))
+    extraArgs.push("--store", env.SHOPIFY_STORE_DOMAIN);
+  if (env.SHOPIFY_STORE_PASSWORD && !hasFlag("--store-password"))
+    extraArgs.push("--store-password", env.SHOPIFY_STORE_PASSWORD);
+}
+
+const result = spawnSync(command, [...commandArgs, ...extraArgs], {
   stdio: 'inherit',
   env,
   cwd: root,
