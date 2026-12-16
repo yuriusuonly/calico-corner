@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront } from "../helpers.js";
+import { openStorefront } from "../../lib/helpers.js";
 
 test.describe("collection page", () => {
   test.beforeEach(async ({ page }) => {
@@ -9,14 +9,14 @@ test.describe("collection page", () => {
 
   test("lists product cards", async ({ page }) => {
     const cards = page.locator(
-      "product-card, .card-wrapper, li.grid__item a[href*='/products/']",
+      "product-card:visible, .card-wrapper:visible, li.grid__item a[href*='/products/']:visible",
     );
     await expect(cards.first()).toBeVisible();
     expect(await cards.count()).toBeGreaterThan(0);
   });
 
   test("sort dropdown changes the URL", async ({ page }) => {
-    const sort = page.locator("select[name='sort_by']").first();
+    const sort = page.locator("select[name='sort_by']:visible").first();
     if ((await sort.count()) === 0) {
       test.skip(true, "theme has no sorting");
       return;
@@ -45,7 +45,7 @@ test.describe("collection page", () => {
   });
 
   test("product card opens a product", async ({ page }) => {
-    const link = page.locator("a[href*='/products/']").first();
+    const link = page.locator("a[href*='/products/']:visible").first();
     await link.click();
     await expect(page).toHaveURL(/\/products\//);
   });

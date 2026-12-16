@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { rmSync } from "node:fs";
-import { openStorefront } from "../helpers.js";
+import { openStorefront } from "../../lib/helpers.js";
 
 const hasMailbox = Boolean(
   process.env.GMAIL_USERNAME && process.env.GMAIL_PASSWORD,

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront } from "../helpers.js";
+import { openStorefront } from "../../lib/helpers.js";
 
 const POLICIES = [
   "/policies/privacy-policy",
@@ -16,6 +16,10 @@ test.describe("policy pages", () => {
       const heading = page.getByRole("heading", { level: 1 }).first();
       if ((await heading.count()) === 0) {
         test.skip(true, "policy page not available on this store");
+        return;
+      }
+      if (/404|not found/i.test(await heading.innerText())) {
+        test.skip(true, "policy page not published on this store");
         return;
       }
       await expect(heading).toBeVisible();

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// src/main.js -> project root
+// bin/main.js -> project root
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
 

@@ -1,12 +1,12 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront } from "../helpers.js";
+import { openStorefront } from "../../lib/helpers.js";
 
 test.describe("search", () => {
   test("query returns product results", async ({ page }) => {
     await openStorefront(page);
     await page.goto("/search?q=snowboard");
     const results = page.locator(
-      "#product-grid a[href*='/products/'], .grid__item a[href*='/products/'], a[href*='/products/']",
+      "#product-grid a[href*='/products/']:visible, .grid__item a[href*='/products/']:visible, a[href*='/products/']:visible",
     );
     await expect(results.first()).toBeVisible();
     expect(await results.count()).toBeGreaterThan(0);

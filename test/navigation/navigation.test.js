@@ -1,17 +1,17 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront } from "../helpers.js";
+import { openStorefront } from "../../lib/helpers.js";
 
 test.describe("navigation", () => {
   test("logo returns to the home page", async ({ page }) => {
     await openStorefront(page);
     await page.goto("/collections/all");
-    await page.locator("header a[href='/']").first().click();
+    await page.locator("header a[href='/']:visible").first().click();
     await expect(page).toHaveURL(/\/$/);
   });
 
   test("desktop menu exposes links", async ({ page }) => {
     await openStorefront(page);
-    const menu = page.locator("nav").first();
+    const menu = page.locator("nav:visible").first();
     await expect(menu).toBeVisible();
     expect(await menu.locator("a[href]").count()).toBeGreaterThan(0);
   });
@@ -38,7 +38,7 @@ test.describe("navigation", () => {
   test("breadcrumbs appear on subpages", async ({ page }) => {
     await openStorefront(page);
     const firstProduct = await page
-      .locator('main a[href*="/products/"]')
+      .locator('main a[href*="/products/"]:visible')
       .first()
       .getAttribute("href");
     if (!firstProduct) {

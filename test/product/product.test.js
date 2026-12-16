@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront, PRODUCT_HANDLE } from "../helpers.js";
+import { openStorefront, PRODUCT_HANDLE, PRICE_PATTERN } from "../../lib/helpers.js";
 
 test.describe("product page", () => {
   test.beforeEach(async ({ page }) => {
@@ -9,7 +9,7 @@ test.describe("product page", () => {
 
   test("shows title, price and add-to-cart", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-    await expect(page.locator("body")).toContainText(/\$\d/);
+    await expect(page.locator("body")).toContainText(PRICE_PATTERN);
     await expect(
       page.getByRole("button", { name: /add to cart/i }).first(),
     ).toBeEnabled();
@@ -54,11 +54,11 @@ test.describe("product page", () => {
     await expect(
       page.getByRole("button", { name: /add to cart|sold out/i }).first(),
     ).toBeVisible();
-    await expect(page.locator("body")).toContainText(/\$\d/);
+    await expect(page.locator("body")).toContainText(PRICE_PATTERN);
   });
 
   test("description accordion toggles", async ({ page }) => {
-    const details = page.locator("details").first();
+    const details = page.locator("details:visible").first();
     if ((await details.count()) === 0) {
       test.skip(true, "theme has no accordion");
       return;
