@@ -23,24 +23,28 @@ test("guest checkout completes with test card on the dev store", async ({ page }
   }
   await page.getByRole("textbox", { name: /city/i }).fill("Manila");
   await page.getByRole("textbox", { name: /zip|postal/i }).fill("1000");
-  const province = page
-    .getByRole("combobox", { name: /state|province|region/i })
-    .first();
-  if (await province.isVisible().catch(() => false)) {
-    const tagName = await province.evaluate((el) => el.tagName);
-    if (tagName === "SELECT") {
-      const options = await province
-        .locator("option")
-        .evaluateAll((els) => els.map((el) => el.textContent.trim()));
-      const match =
-        options.find((option) => /metro manila/i.test(option)) ??
-        options.find((option) => /new york/i.test(option)) ??
-        options.find(Boolean);
-      if (match) await province.selectOption({ label: match });
-    } else {
-      await province.fill("New York");
-    }
+  // Commit the address; Shopify only quotes shipping after the last field blurs.
+  await page.getByRole("textbox", { name: /zip|postal/i }).press("Tab");
+
+  // The region select usually defaults to the store's region; set it only if empty.
+  const region = page.locator("select[name='zone']").first();
+  if ((await region.count()) > 0 && !(await region.inputValue().catch(() => ""))) {
+    const options = await region
+      .locator("option")
+      .evaluateAll((els) => els.map((el) => el.textContent.trim()));
+    const match =
+      options.find((option) => /metro manila/i.test(option)) ??
+      options.find((option) => /new york/i.test(option)) ??
+      options.find((option) => option && !/select a state/i.test(option));
+    if (match) await region.selectOption({ label: match });
   }
+
+  // Wait until Shopify has resolved the address and quoted a shipping method;
+  // paying before that fails with "There was a problem with our checkout".
+  await expect
+    .poll(async () => page.locator("body").innerText(), { timeout: 45_000 })
+    .not.toMatch(/enter (your )?shipping address/i);
+
   // Older multi-step checkouts need explicit continue buttons; the one-page
   // checkout shows the payment fields right away.
   for (const step of [/continue to shipping/i, /continue to payment/i]) {
