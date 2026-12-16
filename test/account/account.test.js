@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { rmSync } from "node:fs";
-import { openStorefront } from "../../lib/helpers.js";
+import { maskAutomation, openStorefront } from "../../lib/helpers.js";
 
 const hasMailbox = Boolean(
   process.env.GMAIL_USERNAME && process.env.GMAIL_PASSWORD,
@@ -36,6 +36,10 @@ test.describe.serial("customer account", () => {
   test.describe("signed in via email code", () => {
     test.skip(!hasMailbox, "GMAIL_USERNAME/GMAIL_PASSWORD not configured");
     test.use({ storageState: STATE_PATH });
+
+    test.beforeEach(async ({ page }) => {
+      await maskAutomation(page);
+    });
 
     test("account page keeps the authenticated session", async ({ page }) => {
       await page.goto("/account");

@@ -1,9 +1,13 @@
 import { test, expect } from "@playwright/test";
-import { passBotChallenge } from "../../lib/helpers.js";
+import { maskAutomation, passBotChallenge } from "../../lib/helpers.js";
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe("store password gate", () => {
+  test.beforeEach(async ({ page }) => {
+    await maskAutomation(page);
+  });
+
   test("wrong password shows an error", async ({ page }) => {
     await page.goto(`https://${process.env.SHOPIFY_STORE_DOMAIN}/`);
     await passBotChallenge(page);
