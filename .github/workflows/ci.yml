@@ -18,6 +18,14 @@ jobs:
       - name: Restore .env from secrets
         run: printf '%s' "${{ secrets.ENV }}" > .env
 
+      - name: Restore saved storefront session
+        uses: actions/cache@v4
+        with:
+          path: .playwright/.auth
+          key: shopify-auth-${{ github.run_id }}
+          restore-keys: |
+            shopify-auth-
+
       - name: Install Node dependencies
         run: npm run npm:install
 

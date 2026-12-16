@@ -1,11 +1,9 @@
 import { test, expect } from "@playwright/test";
-import { rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { maskAutomation, openStorefront } from "../../lib/helpers.js";
 
-const hasMailbox = Boolean(
-  process.env.GMAIL_USERNAME && process.env.GMAIL_PASSWORD,
-);
 const STATE_PATH = "./.playwright/.auth/state.json";
+const SIGNED_IN_MARKER = "./.playwright/.auth/signed-in";
 
 async function waitForAccountContent(page) {
   try {
@@ -34,7 +32,10 @@ test.describe.serial("customer account", () => {
   });
 
   test.describe("signed in via email code", () => {
-    test.skip(!hasMailbox, "GMAIL_USERNAME/GMAIL_PASSWORD not configured");
+    test.skip(
+      !existsSync(SIGNED_IN_MARKER),
+      "no signed-in session available (created by lib/setup.js)",
+    );
     test.use({ storageState: STATE_PATH });
 
     test.beforeEach(async ({ page }) => {
@@ -81,6 +82,7 @@ test.describe.serial("customer account", () => {
       await signOut.click({ timeout: 15_000 });
       await expect(page).toHaveURL(/login/, { timeout: 30_000 });
       rmSync(STATE_PATH, { force: true });
+      rmSync(SIGNED_IN_MARKER, { force: true });
     });
   });
 });
