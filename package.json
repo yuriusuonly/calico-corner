@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "scripts": {
+    "postinstall": "sed -i 's|require(\"@shopify/theme-check-common\")|require(\"@shopify/theme-check-common/dist/index.js\")|' node_modules/@shopify/theme-check-docs-updater/dist/utils.js 2>/dev/null || true",
+    "bun": "bun ./src/main.js bun",
+    "bun:install": "bun ./src/main.js bun install --frozen-lockfile",
+    "opencode": "bun ./src/main.js bun x --trust @opencode/cli",
+    "opencode:mcp:shopify": "bun ./src/main.js bun x @shopify/dev-mcp",
+    "local-ssl-proxy": "bun ./src/main.js bun x local-ssl-proxy",
+    "git": "bun ./src/main.js git",
+    "gh": "bun ./src/main.js gh",
+    "gh:auth": "bun ./src/main.js bash -c 't=\"$GITHUB_TOKEN\"; unset GITHUB_TOKEN GH_TOKEN; printf %s \"$t\" | gh auth login --with-token --hostname github.com && gh auth setup-git'"
+  },
+  "devDependencies": {
+    "@shopify/dev-mcp": "^1.19.7"
+  }
+}
