@@ -7,6 +7,8 @@ export default defineConfig({
   globalSetup: "./lib/setup.js",
   outputDir: "./.playwright/results",
   retries: 1,
+  // Generous timeout: the bot-verification interstitial can take a while.
+  timeout: 120_000,
   // Keep parallelism modest: hammering the remote storefront in parallel
   // triggers Shopify's bot-verification interstitial.
   workers: 2,
@@ -19,6 +21,9 @@ export default defineConfig({
     // New headless mode with the full Chrome build; the default
     // chrome-headless-shell is a stronger bot-detection signal.
     channel: "chromium",
+    // Pre-authenticated session (password gate + customer account) captured
+    // once by global setup; tests reuse it instead of re-submitting forms.
+    storageState: "./.playwright/.auth/state.json",
   },
   projects: [
     {
