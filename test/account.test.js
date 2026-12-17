@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { existsSync, rmSync } from "node:fs";
-import { maskAutomation, openStorefront } from "../../lib/helpers.js";
+import { maskAutomation, openStorefront } from "../lib/helpers.js";
 
 const STATE_PATH = "./.playwright/.auth/state.json";
 const SIGNED_IN_MARKER = "./.playwright/.auth/signed-in";

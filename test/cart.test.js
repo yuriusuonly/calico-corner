@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront, addProductToCart, PRICE_PATTERN } from "../../lib/helpers.js";
+import { openStorefront, addProductToCart, PRICE_PATTERN } from "../lib/helpers.js";
 
 test.describe("cart", () => {
   test("empty cart shows an empty state", async ({ page }) => {

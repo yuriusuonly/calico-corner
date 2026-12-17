@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront, addProductToCart } from "../../lib/helpers.js";
+import { openStorefront, addProductToCart } from "../lib/helpers.js";
 
 test("guest checkout completes with test card on the dev store", async ({ page }) => {
   test.setTimeout(180_000);

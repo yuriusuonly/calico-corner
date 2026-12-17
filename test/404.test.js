@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront } from "../../lib/helpers.js";
+import { openStorefront } from "../lib/helpers.js";
 
 test("unknown route renders the 404 template", async ({ page }) => {
   await openStorefront(page);

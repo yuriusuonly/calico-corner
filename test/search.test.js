@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront } from "../../lib/helpers.js";
+import { openStorefront } from "../lib/helpers.js";
 
 test.describe("search", () => {
   test("query returns product results", async ({ page }) => {

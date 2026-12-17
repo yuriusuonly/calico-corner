@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { maskAutomation, passBotChallenge } from "../../lib/helpers.js";
+import { maskAutomation, passBotChallenge } from "../lib/helpers.js";
 
 test.use({ storageState: { cookies: [], origins: [] } });
 

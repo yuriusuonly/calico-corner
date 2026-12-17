@@ -5,6 +5,8 @@
     "gh": "node ./bin/main.js gh",
     "gh:secret:set": "node ./bin/main.js gh secret set ENV < .env",
     "gh:workflow:run:ci": "node ./bin/main.js gh workflow run ci.yml",
+    "gh:workflow:disable:ci": "node ./bin/main.js gh workflow disable ci.yml",
+    "gh:workflow:enable:ci": "node ./bin/main.js gh workflow enable ci.yml",
     "git": "node ./bin/main.js git",
     "git:push": "node ./bin/main.js git push origin HEAD",
     "npm:install": "node ./bin/main.js npm ci",

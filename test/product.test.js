@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { openStorefront, PRODUCT_HANDLE, PRICE_PATTERN } from "../../lib/helpers.js";
+import { openStorefront, PRODUCT_HANDLE, PRICE_PATTERN } from "../lib/helpers.js";
 
 test.describe("product page", () => {
   test.beforeEach(async ({ page }) => {
